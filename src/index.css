@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --tricolor-white: #FFFFFF;
+    --tricolor-maroon: #7A0E1E;
+    --tricolor-maroon-deep: #680B19;
+    --tricolor-gold: #F6D365;
+    --tricolor-gold-deep: #C99B3B;
+    --gold-primary: #D4AF37;
+    --gold-light: #FEF3C7;
+    --gold-dark: #92400E;
+    --terracotta: #7A0E1E;
+    --temple-stone: #1C1917;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #FFFFFF;
+    background-color: #0c0a09;
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+
+  img, video {
+    max-width: 100%;
+  }
+
+  h1, h2, h3, .font-cinzel {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-cinzel-dec {
+    font-family: 'Cinzel Decorative', serif;
+  }
+
+  .font-tamil {
+    font-family: 'Noto Sans Tamil', 'Anek Tamil', system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Keep the overlay in the same 720 x 1280 coordinate space as the video. */
+.story-frame {
+  position: relative;
+  width: min(100cqw, 56.25cqh);
+  aspect-ratio: 9 / 16;
+}
+
+.closing-parchment {
+  position: absolute;
+  top: 47.6%;
+  left: 5%;
+  width: 87%;
+  height: 10%;
+  backdrop-filter: blur(10px);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 94%, transparent),
+              linear-gradient(to bottom, transparent, black 16%, black 88%, transparent);
+  mask-composite: intersect;
+}
+
+/* Soft horizontal feather mask for portrait 9:16 video centered on landscape screens */
+.cinema-video-feather {
+  --card-reveal: 0;
+  --edge: calc(12% - 9% * var(--card-reveal));
+  --feather: linear-gradient(to right, transparent, black var(--edge), black calc(100% - var(--edge)), transparent);
+  -webkit-mask-image: var(--feather);
+  mask-image: var(--feather);
+  transform: scale(calc(1.18 - 0.18 * var(--card-reveal)));
+}
+
+/* Seamless edge-feathered masks for full-width mobile & full-screen desktop welcome artwork */
+.welcome-top-feather {
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
+}
+
+.welcome-bottom-feather {
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, black 88%, transparent 100%);
+}
+
+.welcome-side-feather {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+/* ============================================================================
+   OBSIDIAN BLACK GLASS CARDS (Dark Charcoal-Black Glass with Warm Gold Hairlines)
+   Rich blackish translucent surfaces for crisp contrast over the temple video.
+   ============================================================================ */
+
+.apple-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 13, 8, 0.78) 0%,
+    rgba(12, 9, 6, 0.84) 100%
+  );
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(246, 211, 101, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-glass-card:hover {
+  border-color: rgba(246, 211, 101, 0.48);
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(246, 211, 101, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.apple-glass-sub {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 6, 4, 0.62) 0%,
+    rgba(6, 4, 3, 0.72) 100%
+  );
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 211, 101, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.apple-glass-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 10, 7, 0.54) 0%,
+    rgba(10, 7, 5, 0.42) 100%
+  );
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-color: rgba(212, 175, 55, 0.26);
+  box-shadow: inset 0 -1px 0 rgba(246, 211, 101, 0.12);
+}
+
+.apple-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 16, 11, 0.82) 0%,
+    rgba(12, 9, 6, 0.9) 100%
+  );
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(246, 211, 101, 0.16);
+  transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-glass-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(122, 14, 30, 0.65) 0%,
+    rgba(72, 8, 18, 0.78) 100%
+  );
+  border-color: rgba(246, 211, 101, 0.68);
+}
+
+.apple-glass-btn:active {
+  transform: scale(0.98);
+}
+
+.apple-glass-input {
+  background: rgba(255, 252, 245, 0.07);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(246, 211, 101, 0.32);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apple-glass-input:focus {
+  background: rgba(255, 252, 245, 0.12);
+  border-color: rgba(246, 211, 101, 0.85);
+  box-shadow: 0 0 0 3px rgba(246, 211, 101, 0.2);
+  outline: none;
+}
+
+/* ============================================================================
+   TRICOLOR TYPOGRAPHY SYSTEM: WHITE · ROYAL MAROON · TEMPLE GOLD
+   - Maroon: All highlightful display texts, names, headings, dates, & amounts
+   - Gold:   Sacred symbols, kickers, Tamil subtitles, accents, & icons
+   - White:  Body prose, navigation links, labels, & secondary controls
+   ============================================================================ */
+
+.apple-text-shadow {
+  text-shadow:
+    0 1px 10px rgba(0, 0, 0, 0.68),
+    0 1px 3px rgba(0, 0, 0, 0.88);
+}
+
+.apple-text-shadow-strong {
+  text-shadow:
+    0 2px 16px rgba(0, 0, 0, 0.78),
+    0 1px 4px rgba(0, 0, 0, 0.92);
+}
+
+.maroon-highlight {
+  color: #FFFFFF;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.45px rgba(255, 255, 255, 0.92);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.86),
+    0 1px 4px rgba(0, 0, 0, 0.96);
+}
+
+.maroon-highlight-strong {
+  color: #FFFFFF;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.75px rgba(255, 255, 255, 0.96);
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.9),
+    0 1px 4px rgba(0, 0, 0, 0.98);
+}
+
+.gold-accent {
+  color: #F6D365;
+  text-shadow:
+    0 1px 10px rgba(0, 0, 0, 0.72),
+    0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.gold-name-highlight {
+  color: #F6D365;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.78),
+    0 1px 4px rgba(42, 12, 6, 0.92),
+    0 0 18px rgba(246, 211, 101, 0.28);
+}
+
+/* Luminous Champagne Gold Text */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FEF3C7 45%, #F6D365 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}

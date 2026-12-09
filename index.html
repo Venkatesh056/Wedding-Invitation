@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      (function() {
+        if (typeof window === 'undefined') return;
+        
+        // Suppress Vite WebSocket HMR disconnection in Cloud proxy environments
+        const _origConsoleError = console.error;
+        console.error = function(...args) {
+          if (typeof args[0] === 'string' && (args[0].includes('[vite] failed to connect') || args[0].includes('vite:ws:disconnect'))) {
+            return;
+          }
+          _origConsoleError.apply(console, args);
+        };
+        
+        window.addEventListener('unhandledrejection', function(event) {
+          if (event.reason && (
+            (typeof event.reason === 'string' && event.reason.includes('WebSocket')) ||
+            (event.reason.message && event.reason.message.includes('WebSocket'))
+          )) {
+            event.preventDefault();
+          }
+        });
+
+        try {
+          const OrigWebSocket = window.WebSocket;
+          if (OrigWebSocket) {
+            function MockHmrWebSocket(url, protocols) {
+              if (protocols === 'vite-hmr' || protocols === 'vite-ping') {
+                const emitter = typeof EventTarget !== 'undefined' ? new EventTarget() : document.createElement('div');
+                emitter.readyState = 1;
+                emitter.OPEN = 1;
+                emitter.CLOSED = 3;
+                emitter.CLOSING = 2;
+                emitter.CONNECTING = 0;
+                emitter.protocol = String(protocols);
+                emitter.url = String(url);
+                emitter.send = function() {};
+                emitter.close = function() {
+                  emitter.readyState = 3;
+                };
+                setTimeout(function() {
+                  emitter.dispatchEvent(new Event('open'));
+                }, 0);
+                return emitter;
+              }
+              return new OrigWebSocket(url, protocols);
+            }
+            MockHmrWebSocket.prototype = OrigWebSocket.prototype;
+            MockHmrWebSocket.CONNECTING = 0;
+            MockHmrWebSocket.OPEN = 1;
+            MockHmrWebSocket.CLOSING = 2;
+            MockHmrWebSocket.CLOSED = 3;
+            window.WebSocket = MockHmrWebSocket;
+          }
+        } catch (e) {
+          // silent fallback
+        }
+      })();
+    </script>
+    <title>S. Jayapradeep &amp; D. Sankarii — Wedding Invitation</title>
+    <meta name="description" content="Traditional Tamil Chettinad Digital Wedding Invitation of S. Jayapradeep &amp; D. Sankarii. February 7 &amp; 8, 2027 at Vysya Mahal, Ammapet, Salem." />
+    <meta property="og:title" content="S. Jayapradeep &amp; D. Sankarii — Wedding Invitation" />
+    <meta property="og:description" content="Traditional Tamil Chettinad Digital Wedding Invitation of S. Jayapradeep &amp; D. Sankarii. February 7 &amp; 8, 2027 at Vysya Mahal, Ammapet, Salem." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;600;700&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-stone-950 text-amber-50 antialiased overflow-x-clip selection:bg-amber-600/30 selection:text-amber-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
