@@ -47,7 +47,7 @@ test('getStoryChapterForProgress maps scroll depth to all five temple chapters',
   assert.equal(getStoryChapterForProgress(-0.1).title, 'Temple Dawn');
   assert.equal(getStoryChapterForProgress(0.0).title, 'Temple Dawn');
   assert.equal(getStoryChapterForProgress(0.25).title, 'Sacred Threshold');
-  assert.equal(getStoryChapterForProgress(0.5).title, 'Chettinad Mandapam');
+  assert.equal(getStoryChapterForProgress(0.5).title, 'Salem Mandapam');
   assert.equal(getStoryChapterForProgress(0.72).title, 'Mangala Isai');
   assert.equal(getStoryChapterForProgress(0.95).title, 'Divine Union');
   assert.equal(getStoryChapterForProgress(1.5).title, 'Divine Union');

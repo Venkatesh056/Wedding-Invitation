@@ -126,7 +126,7 @@ export const STORY_CHAPTERS: StoryChapter[] = [
   {
     index: 2,
     code: '03',
-    title: 'Chettinad Mandapam',
+    title: 'Salem Mandapam',
     tamilTitle: 'திருமண மண்டபம்',
     subtitle: 'Courtyard banyan, ceremonial elephants, and sacred homam',
     startProgress: 0.42
