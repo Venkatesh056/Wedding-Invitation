@@ -254,6 +254,10 @@ export default function App() {
                 <p className="whitespace-nowrap text-[clamp(0.62rem,3.15vw,1.125rem)] tracking-tight leading-snug">
                   N. Dhanabalan &amp; D. Padmini
                 </p>
+                <div className="space-y-1 pb-2 text-sm sm:text-base font-outfit font-semibold text-white tracking-normal">
+                  <p><a href="tel:+919443948158" className="hover:underline">Dhanabalan - 9443948158</a></p>
+                  <p><a href="tel:+918667794170" className="hover:underline">Venkatesh - 8667794170</a></p>
+                </div>
                 <p className="whitespace-nowrap text-[clamp(0.62rem,3.15vw,1.125rem)] tracking-tight leading-snug">
                   S. Saravanan &amp; S. Hemalatha
                 </p>
