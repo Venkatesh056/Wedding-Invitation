@@ -275,3 +275,9 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.38);
 }
+
+.hospitality-contacts {
+  @apply space-y-1 text-sm sm:text-base font-bold text-white tracking-normal leading-relaxed;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  text-shadow: none;
+}

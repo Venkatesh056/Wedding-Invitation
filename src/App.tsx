@@ -254,7 +254,7 @@ export default function App() {
                 <p className="whitespace-nowrap text-[clamp(0.62rem,3.15vw,1.125rem)] tracking-tight leading-snug">
                   N. Dhanabalan &amp; D. Padmini
                 </p>
-                <div className="space-y-1 pb-2 text-sm sm:text-base font-outfit font-semibold text-white tracking-normal">
+                <div className="hospitality-contacts pb-2">
                   <p><a href="tel:+919443948158" className="hover:underline">Dhanabalan - 9443948158</a></p>
                   <p><a href="tel:+918667794170" className="hover:underline">Venkatesh - 8667794170</a></p>
                 </div>
@@ -262,12 +262,12 @@ export default function App() {
                   S. Saravanan &amp; S. Hemalatha
                 </p>
               </div>
-              <div className="border-t border-[#F6D365]/20 pt-2 text-sm sm:text-base font-outfit font-semibold text-white leading-relaxed">
+              <div className="hospitality-contacts border-t border-[#F6D365]/20 pt-2">
                 <p className="gold-accent font-cinzel font-bold uppercase tracking-[0.16em] text-xs sm:text-sm">
                   Contact details
                 </p>
-                <p>Saravanan - 94884 21110</p>
-                <p>Jaya Pradeep - 8072 950 540</p>
+                <p><a href="tel:+919488421110" className="hover:underline">Saravanan - 9488421110</a></p>
+                <p><a href="tel:+918072950540" className="hover:underline">Jaya Pradeep - 8072950540</a></p>
               </div>
               <p className="text-xs sm:text-sm text-white/95 font-outfit pt-1 border-t border-[#F6D365]/20 apple-text-shadow text-balance">
                 With love and greetings
