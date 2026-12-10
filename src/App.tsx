@@ -251,21 +251,18 @@ export default function App() {
                 <p className="text-[11px] sm:text-sm uppercase tracking-[0.2em]">
                   Solicited by
                 </p>
-                <p className="whitespace-nowrap text-[clamp(0.62rem,3.15vw,1.125rem)] tracking-tight leading-snug">
+                <p className="text-[clamp(0.875rem,4vw,1.25rem)] tracking-tight leading-snug">
                   N. Dhanabalan &amp; D. Padmini
                 </p>
                 <div className="hospitality-contacts pb-2">
                   <p><a href="tel:+919443948158" className="hover:underline">Dhanabalan - 9443948158</a></p>
                   <p><a href="tel:+918667794170" className="hover:underline">Venkatesh - 8667794170</a></p>
                 </div>
-                <p className="whitespace-nowrap text-[clamp(0.62rem,3.15vw,1.125rem)] tracking-tight leading-snug">
+                <p className="text-[clamp(0.875rem,4vw,1.25rem)] tracking-tight leading-snug">
                   S. Saravanan &amp; S. Hemalatha
                 </p>
               </div>
               <div className="hospitality-contacts border-t border-[#F6D365]/20 pt-2">
-                <p className="gold-accent font-cinzel font-bold uppercase tracking-[0.16em] text-xs sm:text-sm">
-                  Contact details
-                </p>
                 <p><a href="tel:+919488421110" className="hover:underline">Saravanan - 9488421110</a></p>
                 <p><a href="tel:+918072950540" className="hover:underline">Jaya Pradeep - 8072950540</a></p>
               </div>
